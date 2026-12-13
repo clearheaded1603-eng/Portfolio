@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Станислав — Портфолио</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1c222b;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --ok: #3fb950;
+      --radius: 12px;
+      --container: 1040px;
+    }
+
+    body.light-theme {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f0f3f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #57606a;
+      --accent: #0969da;
+      --accent-soft: rgba(9, 105, 218, 0.12);
+      --ok: #1a7f37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.light-theme header {
+      background: rgba(246, 248, 250, 0.9);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px;
+      gap: 14px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.92rem;
+      margin-right: 4px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .page-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .page-btn,
+    .lang-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .page-btn.active,
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Полоса прогресса прокрутки */
+    .scroll-progress {
+      position: fixed;
+      top: 62px;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #a371f7);
+      z-index: 15;
+      transition: width 0.08s linear;
+    }
+
+    /* Первый экран */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 64px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(88, 166, 255, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.7);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(63, 185, 80, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 #typedText {
+      background: linear-gradient(135deg, #58a6ff 0%, #a371f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.95em;
+      background: var(--accent);
+      margin-left: 4px;
+      vertical-align: -0.1em;
+      animation: blink-cursor 0.85s infinite;
+    }
+
+    @keyframes blink-cursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 30px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+    }
+
+    body.light-theme .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #79b8ff;
+      box-shadow: 0 6px 20px rgba(88, 166, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Общие стили секций */
+    section {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Обо мне */
+    .about-grid {
+      display: grid;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1.45fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 420px) {
+      .stats-grid {
+        gap: 8px;
+      }
+      .stat-value {
+        font-size: 1.2rem;
+      }
+      .stat-label {
+        font-size: 0.72rem;
+      }
+    }
+
+    /* Панель фильтров, поиска и сортировки проектов */
+    .projects-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 320px;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .sort-select {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 210px;
+      max-width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 32px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      background: var(--border);
+    }
+
+    /* Проекты — спокойный дизайн с тонким верхним акцентом */
+    .projects-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-type {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .card-year {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .card-tags span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .card-links-left {
+      display: flex;
+      gap: 14px;
+    }
+
+    .details-btn {
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .details-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .empty-projects {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 12px;
+    }
+
+    .empty-projects.show {
+      display: block;
+    }
+
+    .reset-filters-btn {
+      margin-top: 12px;
+    }
+
+    /* Этапы работы */
+    .process-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Частые вопросы (FAQ) */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .faq-item:hover {
+      border-color: var(--accent);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .faq-icon {
+      color: var(--accent);
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 360px;
+    }
+
+    .faq-answer p {
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Вторая страница: Резюме */
+    .resume-header {
+      padding: 60px 0 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .resume-header h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .resume-header p {
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    .resume-meta-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .resume-meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .resume-meta-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .resume-meta-value {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .resume-meta-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .resume-cases-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .resume-case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .resume-case-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .resume-case-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .resume-case-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .resume-case-metric {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .resume-case-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .resume-case-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .resume-case-project {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .resume-goals-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .resume-goal-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .resume-goal-item::before {
+      content: "→";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .resume-contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .resume-contact-copy {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-role {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .timeline-period {
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .timeline-item p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Скрытый спойлер и потайная панель */
+    .spoiler-box {
+      margin-top: 14px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .spoiler-toggle {
+      width: 100%;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .spoiler-toggle:hover {
+      color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .spoiler-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .spoiler-box.open .spoiler-content {
+      max-height: 240px;
+    }
+
+    .spoiler-inner {
+      padding: 0 16px 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .secret-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .secret-panel.open {
+      display: block;
+      animation: modal-pop 0.25s ease;
+    }
+
+    .secret-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .secret-form {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .secret-input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .secret-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .secret-notes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .secret-note-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .secret-note-del {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .secret-note-del:hover {
+      color: #f85149;
+      background: var(--surface-hover);
+    }
+
+    /* Модальное окно */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(1, 4, 9, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-backdrop.open .modal {
+      animation: modal-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modal-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.32rem;
+      line-height: 1.3;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .modal-highlights li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Контакты, калькулятор оценки и форма */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .contact-box > p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .estimator-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .estimator-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .estimator-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .estimator-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .estimator-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .estimator-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .estimator-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .estimator-summary {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .template-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .template-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .template-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .template-chip:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .form-row {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .form-status.pending {
+      color: var(--accent);
+    }
+
+    .form-status.success {
+      color: var(--ok);
+    }
+
+    .form-status.error {
+      color: #f85149;
+    }
+
+    /* Toast-уведомление */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Плавное появление секций */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Кнопка «Наверх» */
+    .scroll-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s, border-color 0.25s;
+      z-index: 20;
+    }
+
+    .scroll-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .scroll-top:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* Подвал */
+    footer {
+      padding: 34px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-hint {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .logo {
+        font-size: 0.95rem;
+      }
+      .toolbar-controls {
+        justify-content: stretch;
+      }
+      .search-box {
+        max-width: none;
+      }
+    }
+
+    @media print {
+      header,
+      .scroll-progress,
+      .scroll-top,
+      .toast,
+      .modal-backdrop,
+      .secret-panel,
+      .spoiler-box,
+      .estimator-box,
+      #contactForm,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .page-view {
+        display: block !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .resume-meta-card,
+      .resume-case-card,
+      .resume-goal-item,
+      .resume-contact-box,
+      .timeline-item,
+      .skill-tag {
+        background: #ffffff;
+        color: #111111;
+        border-color: #d0d7de;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo" id="logoBtn" title="Нажми 3 раза для панели заметок">stanislav.dev</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#about" data-i18n="navAbout">Обо мне</a>
+          <a href="#projects" data-i18n="navProjects">Проекты</a>
+          <a href="#contact" data-i18n="navContact">Контакты</a>
+        </nav>
+        <div class="page-switch" role="tablist" aria-label="Страницы сайта">
+          <button type="button" class="page-btn active" data-page="home" data-i18n="pageHome">Главная</button>
+          <button type="button" class="page-btn" data-page="resume" data-i18n="pageResume">Резюме</button>
+        </div>
+        <div class="page-switch" role="group" aria-label="Язык интерфейса">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <main class="container">
+    <!-- Потайная панель (открывается по 3 тапам на логотип) -->
+    <div class="secret-panel" id="secretPanel">
+      <div class="secret-header">
+        <strong>Мои заметки</strong>
+        <button type="button" class="details-btn" id="closeSecretBtn">Скрыть</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">
+        Мои личные заметки и идеи по проектам сохраняются в этом браузере. Горячие клавиши: Alt + 1..4 — разделы, Alt + R — резюме.
+      </p>
+      <form class="secret-form" id="secretNoteForm">
+        <input type="text" class="secret-input" id="secretNoteInput" placeholder="Новая заметка по проекту..." required />
+        <button type="submit" class="btn btn-primary btn-sm">Добавить</button>
+      </form>
+      <ul class="secret-notes" id="secretNotesList"></ul>
+    </div>
+
+    <!-- Главная страница -->
+    <div class="page-view active" id="page-home">
+      <!-- Первый экран -->
+      <section class="hero" style="border-top: none;">
+        <span class="badge" data-i18n="badgeOpen">Открыт к проектам</span>
+        <h1>
+          <span data-i18n="heroGreeting">Привет, я Станислав.</span><br />
+          <span data-i18n="heroLead">Я создаю</span> <span id="typedText">веб-сервисы и интерфейсы</span><span class="typing-cursor"></span>.
+        </h1>
+        <p data-i18n="heroSub">
+          Собираю быстрые, понятные и адаптивные сайты и веб-приложения.
+          Держу фокус на чистом коде, удобстве на телефоне и компьютере и практической пользе.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects">Смотреть проекты</a>
+          <a href="#contact" class="btn btn-secondary" data-i18n="ctaContact">Связаться со мной</a>
+        </div>
+      </section>
+
+      <!-- Обо мне -->
+      <section id="about" class="reveal">
+        <h2 data-i18n="aboutTitle">Обо мне</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p data-i18n="aboutP1">
+              Я разрабатываю интерфейсы и собственные проекты. Мне нравится доводить идеи
+              до рабочего результата без лишней сложности.
+            </p>
+            <p data-i18n="aboutP2">
+              Прокачиваю фронтенд, разбираюсь с современными инструментами и собираю
+              своё портфолио из живых задач.
+            </p>
+          </div>
+          <div>
+            <div class="skills">
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3 / Grid / Flex</span>
+              <span class="skill-tag">JavaScript (ES6+)</span>
+              <span class="skill-tag">Git / GitHub</span>
+              <span class="skill-tag">Адаптивная вёрстка</span>
+              <span class="skill-tag">REST API</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" data-target="5" data-suffix="+">0+</div>
+            <div class="stat-label" data-i18n="statProjects">Реализованных проектов</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" data-target="100" data-suffix="%">0%</div>
+            <div class="stat-label" data-i18n="statAdaptive">Адаптив под все экраны</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" data-target="24" data-suffix="ч">0ч</div>
+            <div class="stat-label" data-i18n="statReply">Средний ответ</div>
+          </div>
+        </div>
+
+        <div class="spoiler-box" id="devSpoiler">
+          <button type="button" class="spoiler-toggle" id="spoilerToggle" aria-expanded="false">
+            <span data-i18n="spoilerTitle">Как устроено моё портфолио</span>
+            <span>▾</span>
+          </button>
+          <div class="spoiler-content">
+            <div class="spoiler-inner" data-i18n="spoilerBody">
+              Я собрал портфолио в одном HTML-файле без лишних зависимостей: оно запускается прямо с компьютера, CSS-переменные переключают темы, IntersectionObserver проявляет блоки, а LocalStorage сохраняет мои настройки и заметки.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Проекты -->
+      <section id="projects" class="reveal">
+        <h2 data-i18n="projectsTitle">Мои проекты</h2>
+
+        <div class="projects-toolbar">
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">Все</button>
+            <button type="button" class="filter-btn" data-filter="js">JavaScript</button>
+            <button type="button" class="filter-btn" data-filter="layout" data-i18n="filterLayout">Вёрстка</button>
+            <button type="button" class="filter-btn" data-filter="api">API</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <select class="sort-select" id="projectSort" aria-label="Сортировка проектов">
+              <option value="default" data-i18n="sortDefault">Порядок по умолчанию</option>
+              <option value="newest" data-i18n="sortNewest">Сначала новые</option>
+              <option value="title" data-i18n="sortTitle">По названию (А–Я)</option>
+            </select>
+
+            <div class="search-box">
+              <input
+                type="search"
+                class="search-input"
+                id="projectSearch"
+                placeholder="Поиск по проектам..."
+                aria-label="Поиск по проектам"
+              />
+              <button type="button" class="search-clear" id="searchClear" aria-label="Очистить поиск">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="empty-projects" id="emptyProjects">
+          <p data-i18n="emptyProjects">По этому запросу проектов пока не найдено.</p>
+          <button type="button" class="btn btn-secondary btn-sm reset-filters-btn" id="resetFiltersBtn" data-i18n="resetFilters">Сбросить фильтры</button>
+        </div>
+      </section>
+
+      <!-- Как я работаю -->
+      <section id="process" class="reveal">
+        <h2 data-i18n="processTitle">Как я работаю</h2>
+        <div class="process-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="step1Title">Задача и структура</h3>
+            <p data-i18n="step1Desc">Разбираю цель страницы или сервиса, продумываю логику блоков и сценарии пользователя.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="step2Title">Вёрстка и логика</h3>
+            <p data-i18n="step2Desc">Собираю адаптивный интерфейс на HTML/CSS и добавляю живое поведение на JavaScript.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="step3Title">Проверка и доводка</h3>
+            <p data-i18n="step3Desc">Проверяю отображение на десктопе и мобильных экранах, полирую детали и передаю чистый код.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Частые вопросы -->
+      <section id="faq" class="reveal">
+        <h2 data-i18n="faqTitle">Частые вопросы</h2>
+        <div class="faq-list" id="faqList"></div>
+      </section>
+
+      <!-- Контакты -->
+      <section id="contact" class="reveal">
+        <h2 data-i18n="contactTitle">Контакты</h2>
+        <div class="contact-box">
+          <p data-i18n="contactLead">Хотите обсудить проект, сотрудничество или просто пообщаться? Напишите мне удобным способом:</p>
+          <div class="contact-links">
+            <a id="telegramLink" href="https://t.me/stanisllav_allexandroviich" class="btn btn-primary" target="_blank" rel="noopener">Telegram</a>
+            <a id="githubLink" href="https://github.com/clearheaded1603-eng" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+            <a id="emailLink" href="mailto:clearheaded1603@gmail.com" class="btn btn-secondary">Email</a>
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-i18n="copyEmail">Скопировать почту</button>
+            <button type="button" class="btn btn-secondary" id="shareSiteBtn" data-i18n="shareBtn">Поделиться</button>
+          </div>
+
+          <div class="estimator-box">
+            <div class="estimator-title" data-i18n="estTitle">Прикинуть сроки и бюджет</div>
+            <div class="estimator-grid">
+              <select class="estimator-select" id="estScope" aria-label="Тип задачи">
+                <option value="landing"></option>
+                <option value="widget"></option>
+                <option value="multipage"></option>
+              </select>
+              <select class="estimator-select" id="estScopeMode" aria-label="Сложность">
+                <option value="base"></option>
+                <option value="interactive"></option>
+              </select>
+              <select class="estimator-select" id="estSpeed" aria-label="Темп">
+                <option value="normal"></option>
+                <option value="fast"></option>
+              </select>
+            </div>
+            <div class="estimator-footer">
+              <span class="estimator-summary" id="estimatorSummary"></span>
+              <button type="button" class="btn btn-secondary btn-sm" id="applyEstimateBtn" data-i18n="estApply">Подставить в форму</button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="template-bar" id="taskTemplatesBar">
+              <span class="template-label" data-i18n="templatesLabel">Шаблоны:</span>
+            </div>
+            <div class="form-row">
+              <input type="text" class="form-input" id="senderName" name="name" placeholder="Ваше имя" required />
+              <input type="email" class="form-input" id="senderEmail" name="email" placeholder="Ваш Email" required />
+            </div>
+            <textarea class="form-textarea" id="senderMessage" name="message" placeholder="Коротко опишите задачу или вопрос..." required></textarea>
+            <div class="btn-group" style="align-items: center;">
+              <button type="submit" class="btn btn-primary" id="submitContactBtn" data-i18n="sendBtn">Отправить сообщение</button>
+              <button type="button" class="btn btn-secondary" id="copyBriefBtn" data-i18n="copyBrief">Скопировать заявку</button>
+              <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- Вторая страница: Резюме и опыт -->
+    <div class="page-view" id="page-resume">
+      <section class="resume-header" style="border-top: none;">
+        <div>
+          <span class="badge" data-i18n="resumeBadge">Резюме / Опыт</span>
+          <h1 data-i18n="resumeTitle">Станислав — Frontend и UI</h1>
+          <p data-i18n="resumeSub">Мой практический опыт сборки адаптивных интерфейсов, интерактивных компонентов и проектов на чистом HTML, CSS и JavaScript.</p>
+        </div>
+        <div class="btn-group no-print">
+          <button type="button" class="btn btn-secondary" id="printResumeBtn" data-i18n="printResume">Печать / PDF</button>
+          <button type="button" class="btn btn-secondary" data-page-jump="home" data-i18n="backHome">← На главную</button>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-i18n="availabilityTitle">Формат работы и доступность</h2>
+        <div class="resume-meta-grid" id="resumeAvailabilityList"></div>
+      </section>
+
+      <section>
+        <h2 data-i18n="expTitle">Опыт и практика</h2>
+        <div class="timeline" id="resumeExperienceList"></div>
+      </section>
+
+      <section>
+        <h2 data-i18n="highlightsTitle">Ключевые кейсы</h2>
+        <div class="resume-cases-grid" id="resumeCasesList"></div>
+      </section>
+
+      <section>
+        <h2 data-i18n="stackTitle">Инструменты и стек</h2>
+        <div class="skills" id="resumeStackList"></div>
+      </section>
+
+      <section>
+        <h2 data-i18n="goalsTitle">Над чем работаю дальше</h2>
+        <ul class="resume-goals-list" id="resumeGoalsList"></ul>
+      </section>
+
+      <section>
+        <h2 data-i18n="resumeContactTitle">Быстрый контакт</h2>
+        <div class="resume-contact-box">
+          <p class="resume-contact-copy" data-i18n="resumeContactDesc">Открыт к проектам, стажировке и junior-задачам. Быстрее всего отвечаю в Telegram и по почте.</p>
+          <div class="btn-group no-print">
+            <a id="resumeTelegramLink" href="https://t.me/stanisllav_allexandroviich" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Telegram</a>
+            <a id="resumeEmailLink" href="mailto:clearheaded1603@gmail.com" class="btn btn-secondary btn-sm">Email</a>
+            <button type="button" class="btn btn-secondary btn-sm" id="resumeJumpFormBtn" data-i18n="resumeWriteBtn">Написать заявку</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 Станислав. Собрано мной с нуля.</div>
+      <div class="footer-hint">Alt + 1..4 — разделы · Alt + R — резюме · 3 клика по логотипу — заметки</div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно проекта -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Название проекта</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <ul class="modal-highlights" id="modalFeatures"></ul>
+      <div class="modal-footer">
+        <a href="#" id="modalDemo" class="btn btn-primary" target="_blank" rel="noopener">Открыть демо</a>
+        <a href="#" id="modalRepo" class="btn btn-secondary" target="_blank" rel="noopener">Код на GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка наверх -->
+  <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+  <!-- Тост-уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SITE_CONFIG = {
+      email: 'clearheaded1603@gmail.com',
+      telegramUsername: 'stanisllav_allexandroviich',
+      telegramUrl: 'https://t.me/stanisllav_allexandroviich',
+      githubUrl: 'https://github.com/clearheaded1603-eng',
+      formspreeEndpoint: 'https://formspree.io/f/YOUR_FORM_ID'
+    };
+
+    const GITHUB_BASE_URL = (SITE_CONFIG.githubUrl || 'https://github.com/clearheaded1603-eng').replace(/\/+$/, '');
+    const GITHUB_USER_SLUG = (GITHUB_BASE_URL.split('/').pop() || 'clearheaded1603-eng').replace(/\/+$/, '');
+    const GITHUB_DEMO_BASE_URL = `https://${GITHUB_USER_SLUG}.github.io`;
+    const buildProjectRepoUrl = slug => `${GITHUB_BASE_URL}/${slug}`;
+    const buildProjectDemoUrl = slug => `${GITHUB_DEMO_BASE_URL}/${slug}/`;
+
+    async function copyTextSafe(text) {
+      if (!text) return false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {}
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function applySiteConfig() {
+      const tgUrl = SITE_CONFIG.telegramUrl || `https://t.me/${SITE_CONFIG.telegramUsername}`;
+      const mailHref = `mailto:${SITE_CONFIG.email}`;
+
+      ['telegramLink', 'resumeTelegramLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.href = tgUrl;
+        el.addEventListener('click', async () => {
+          await copyTextSafe(tgUrl);
+          showToast(
+            currentLang === 'en'
+              ? `Telegram link ready: ${tgUrl}`
+              : `Ссылка Telegram готова: ${tgUrl}`
+          );
+        });
+      });
+
+      const ghEl = document.getElementById('githubLink');
+      if (ghEl) ghEl.href = GITHUB_BASE_URL;
+
+      ['emailLink', 'resumeEmailLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.href = mailHref;
+        el.addEventListener('click', async () => {
+          const ok = await copyTextSafe(SITE_CONFIG.email);
+          showToast(
+            ok
+              ? (currentLang === 'en' ? `Email copied: ${SITE_CONFIG.email}` : `Почта скопирована: ${SITE_CONFIG.email}`)
+              : SITE_CONFIG.email
+          );
+        });
+      });
+    }
+
+    applySiteConfig();
+
+    const PROJECTS_DATA = [
+      {
+        id: 'ui-kit',
+        order: 1,
+        year: 2025,
+        categories: ['layout', 'js'],
+        demo: buildProjectDemoUrl('ui-kit'),
+        repo: buildProjectRepoUrl('ui-kit'),
+        ru: {
+          typeLabel: 'Интерфейс и токены',
+          title: 'UI-кит карточек',
+          caseMetric: '2 темы · 1 система токенов',
+          caseDesc: 'Объединил карточки, кнопки и формы на CSS-переменных с поддержкой тёмной и светлой темы.',
+          cardDesc: 'Набор карточек, кнопок и переключателей с единой сеткой и поддержкой тёмной/светлой темы.',
+          problem: 'Разрозненные стили и ручная правка цветов на каждом экране замедляли сборку.',
+          solution: 'Собрал единый набор компонентов на CSS-переменных с переключением темы.',
+          modalDesc: 'Библиотека базовых элементов интерфейса с упором на читаемость, ритм отступов и предсказуемые состояния.',
+          tags: ['CSS3', 'Flexbox', 'UI'],
+          highlights: [
+            'Единая система токенов цвета и скруглений',
+            'Поддержка тёмной и светлой темы',
+            'Готовые состояния наведения и фокуса'
+          ],
+          demoLabel: 'Демо →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Подробнее',
+          modalDemoLabel: 'Открыть демо',
+          modalRepoLabel: 'Код на GitHub'
+        },
+        en: {
+          typeLabel: 'UI & Tokens',
+          title: 'Card UI Kit',
+          caseMetric: '2 themes · 1 token system',
+          caseDesc: 'Unified cards, buttons, and forms on CSS variables with dark and light theme support.',
+          cardDesc: 'Cards, buttons, and controls built on a consistent spacing grid with dark/light theme support.',
+          problem: 'Scattered styles and manual color tweaks slowed down new screen assembly.',
+          solution: 'Built a cohesive component set on CSS variables with live theme switching.',
+          modalDesc: 'Core interface building blocks focused on legibility, spacing rhythm, and predictable states.',
+          tags: ['CSS3', 'Flexbox', 'UI'],
+          highlights: [
+            'Unified color and radius design tokens',
+            'Dark and light theme support',
+            'Clear hover and focus states'
+          ],
+          demoLabel: 'Demo →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Details',
+          modalDemoLabel: 'Open demo',
+          modalRepoLabel: 'Code on GitHub'
+        }
+      },
+      {
+        id: 'notes-api',
+        order: 2,
+        year: 2026,
+        categories: ['js', 'api'],
+        demo: buildProjectDemoUrl('notes-api'),
+        repo: buildProjectRepoUrl('notes-api'),
+        ru: {
+          typeLabel: 'Данные и поиск',
+          title: 'Каталог заметок с API',
+          caseMetric: 'Поиск без перезагрузки',
+          caseDesc: 'Собрал клиентский поиск, состояния загрузки/пустого списка и просмотр деталей в модальном окне.',
+          cardDesc: 'Загрузка записей по API, мгновенный поиск по тексту и быстрый просмотр в модальном окне.',
+          problem: 'Большой список записей было сложно искать и просматривать без переходов между страницами.',
+          solution: 'Добавил мгновенный поиск по тексту, состояния загрузки и просмотр в модалке.',
+          modalDesc: 'Клиентское приложение для работы со списком записей и мгновенной фильтрацией.',
+          tags: ['JavaScript', 'REST API'],
+          highlights: [
+            'Состояния загрузки и пустого результата',
+            'Поиск по тексту на лету',
+            'Адаптивная сетка под любые экраны'
+          ],
+          demoLabel: 'Демо →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Подробнее',
+          modalDemoLabel: 'Открыть демо',
+          modalRepoLabel: 'Код на GitHub'
+        },
+        en: {
+          typeLabel: 'Data & Search',
+          title: 'API Notes Catalog',
+          caseMetric: 'Zero-reload search',
+          caseDesc: 'Built instant client-side search, loading/empty states, and modal inspection for records.',
+          cardDesc: 'Fetches records over an API with live text search and quick modal inspection.',
+          problem: 'Long item lists were hard to scan and inspect without full page reloads.',
+          solution: 'Implemented instant text search, loading/empty states, and modal details.',
+          modalDesc: 'Client-side catalog for browsing records with instant filtering and modal inspection.',
+          tags: ['JavaScript', 'REST API'],
+          highlights: [
+            'Loading and empty-state handling',
+            'Instant text search',
+            'Responsive grid across screen sizes'
+          ],
+          demoLabel: 'Demo →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Details',
+          modalDemoLabel: 'Open demo',
+          modalRepoLabel: 'Code on GitHub'
+        }
+      },
+      {
+        id: 'task-tracker',
+        order: 3,
+        year: 2025,
+        categories: ['js'],
+        demo: buildProjectDemoUrl('task-tracker'),
+        repo: buildProjectRepoUrl('task-tracker'),
+        ru: {
+          typeLabel: 'Локальное состояние',
+          title: 'Трекер задач',
+          caseMetric: '0 бэкенда · 100% адаптив',
+          caseDesc: 'Реализовал фильтрацию задач и локальное сохранение состояния без потери данных при обновлении.',
+          cardDesc: 'Лаконичный список ежедневных задач с фильтрацией по статусу и сохранением в браузере.',
+          problem: 'Тяжёлые таск-менеджеры отвлекают настройками и теряют список при перезагрузке.',
+          solution: 'Сделал лёгкий список дел с фильтрами статусов и сохранением в LocalStorage.',
+          modalDesc: 'Удобный планировщик задач, который работает прямо в браузере без регистрации и сервера.',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+          highlights: [
+            'Сохранение списка в LocalStorage',
+            'Фильтрация выполненных и активных задач',
+            'Полная адаптация под любой экран'
+          ],
+          demoLabel: 'Демо →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Подробнее',
+          modalDemoLabel: 'Открыть демо',
+          modalRepoLabel: 'Код на GitHub'
+        },
+        en: {
+          typeLabel: 'Local State',
+          title: 'Task Tracker',
+          caseMetric: 'No backend · 100% responsive',
+          caseDesc: 'Implemented status filters and local browser persistence across page reloads.',
+          cardDesc: 'Focused daily task list with status filters and browser storage persistence.',
+          problem: 'Bloated task tools add friction and lose unsaved items across reloads.',
+          solution: 'Built a focused task list with status filters and LocalStorage persistence.',
+          modalDesc: 'Lightweight task planner running locally in the browser with zero backend required.',
+          tags: ['HTML', 'CSS', 'JavaScript'],
+          highlights: [
+            'LocalStorage persistence',
+            'Active and completed task filtering',
+            'Responsive layout across screens'
+          ],
+          demoLabel: 'Demo →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Details',
+          modalDemoLabel: 'Open demo',
+          modalRepoLabel: 'Code on GitHub'
+        }
+      },
+      {
+        id: 'service-landing',
+        order: 4,
+        year: 2025,
+        categories: ['layout'],
+        demo: buildProjectDemoUrl('service-landing'),
+        repo: buildProjectRepoUrl('service-landing'),
+        ru: {
+          typeLabel: 'Посадочная страница',
+          title: 'Лендинг сервиса',
+          caseMetric: 'Grid + форма заявки',
+          caseDesc: 'Собрал структуру блоков на CSS Grid/Flexbox с акцентом на быстрый старт и проверку полей формы.',
+          cardDesc: 'Адаптивная страница с чёткой структурой разделов, быстрой загрузкой и формой заявки.',
+          problem: 'Посетители теряли суть предложения и уходили до формы обратной связи.',
+          solution: 'Выстроил чёткую структуру блоков, быстрый старт и понятную форму заявки.',
+          modalDesc: 'Современная посадочная страница с акцентом на высокую скорость загрузки и чистую типографику.',
+          tags: ['HTML5', 'CSS Grid'],
+          highlights: [
+            'Семантическая вёрстка без лишних библиотек',
+            'Сетка на CSS Grid и Flexbox',
+            'Валидация формы обратной связи'
+          ],
+          demoLabel: 'Демо →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Подробнее',
+          modalDemoLabel: 'Открыть демо',
+          modalRepoLabel: 'Код на GitHub'
+        },
+        en: {
+          typeLabel: 'Landing Page',
+          title: 'Service Landing Page',
+          caseMetric: 'Grid + inquiry form',
+          caseDesc: 'Built clear section flow on CSS Grid/Flexbox with fast structure and validated form fields.',
+          cardDesc: 'Responsive page with clear section flow, fast initial load, and inquiry form.',
+          problem: 'Visitors missed the core value proposition before reaching the contact form.',
+          solution: 'Structured clear sections, fast initial rendering, and validated inquiry inputs.',
+          modalDesc: 'Clean marketing page focused on fast initial render, clear typography, and structure.',
+          tags: ['HTML5', 'CSS Grid'],
+          highlights: [
+            'Semantic markup without heavy dependencies',
+            'CSS Grid and Flexbox layout',
+            'Contact form validation'
+          ],
+          demoLabel: 'Demo →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Details',
+          modalDemoLabel: 'Open demo',
+          modalRepoLabel: 'Code on GitHub'
+        }
+      },
+      {
+        id: 'weather-widget',
+        order: 5,
+        year: 2026,
+        categories: ['js', 'api'],
+        demo: buildProjectDemoUrl('weather-widget'),
+        repo: buildProjectRepoUrl('weather-widget'),
+        ru: {
+          typeLabel: 'Клиентский виджет',
+          title: 'Виджет погоды',
+          caseMetric: 'Fetch API + память города',
+          caseDesc: 'Подключил запросы по городам, обработку ошибок ввода и сохранение последнего города.',
+          cardDesc: 'Поиск прогноза по городам через публичное API с температурой, ветром и памятью города.',
+          problem: 'Приходилось каждый раз заново вводить город и сталкиваться с непонятными ошибками.',
+          solution: 'Подключил Fetch API, добавил понятные сообщения об ошибках и память города.',
+          modalDesc: 'Интерактивное приложение для проверки текущей погоды в любом городе мира.',
+          tags: ['JavaScript', 'Fetch API'],
+          highlights: [
+            'Асинхронные запросы через Fetch API',
+            'Обработка ошибок при неверном названии города',
+            'Запоминание последнего выбранного города'
+          ],
+          demoLabel: 'Демо →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Подробнее',
+          modalDemoLabel: 'Открыть демо',
+          modalRepoLabel: 'Код на GitHub'
+        },
+        en: {
+          typeLabel: 'Client Widget',
+          title: 'Weather Widget',
+          caseMetric: 'Fetch API + city memory',
+          caseDesc: 'Added city lookup, clear error states, and persistence for the last searched city.',
+          cardDesc: 'City weather lookup via a public API with temperature, wind, and last-city memory.',
+          problem: 'Re-typing cities every visit and unclear error states slowed down quick checks.',
+          solution: 'Integrated Fetch API with clear error states and last-city memory.',
+          modalDesc: 'Interactive weather widget for checking current conditions by city name.',
+          tags: ['JavaScript', 'Fetch API'],
+          highlights: [
+            'Async requests with Fetch API',
+            'Graceful error handling for unknown cities',
+            'Remembers the last searched city'
+          ],
+          demoLabel: 'Demo →',
+          repoLabel: 'GitHub',
+          detailsLabel: 'Details',
+          modalDemoLabel: 'Open demo',
+          modalRepoLabel: 'Code on GitHub'
+        }
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        id: 'scope',
+        ru: {
+          question: 'С какими задачами ко мне можно обратиться?',
+          answer: 'Берусь за вёрстку лендингов, многостраничных сайтов, интерактивных веб-приложений на чистом JavaScript и доработку существующих интерфейсов.'
+        },
+        en: {
+          question: 'What kind of tasks can you help me with?',
+          answer: 'I take on landing pages, multi-page sites, interactive vanilla JavaScript web apps, and existing UI refinements.'
+        }
+      },
+      {
+        id: 'mobile',
+        ru: {
+          question: 'Адаптирую ли я сайт под десктоп и смартфоны?',
+          answer: 'Да, сетка проектируется так, чтобы одинаково аккуратно смотреться на широких мониторах, ноутбуках и узких экранах смартфонов.'
+        },
+        en: {
+          question: 'Do I make sites responsive for desktop and mobile screens?',
+          answer: 'Yes—layouts are designed to look clean on wide monitors, laptops, and mobile phones alike.'
+        }
+      },
+      {
+        id: 'start',
+        ru: {
+          question: 'Как быстро мы можем начать работу?',
+          answer: 'Обычно отвечаю в Telegram или по почте в течение дня. Обсудим задачу, определим объём этапов и сразу перейдём к первому прототипу.'
+        },
+        en: {
+          question: 'How soon can we get started?',
+          answer: 'I usually reply on Telegram or email within a day. We scope the task, outline milestones, and jump straight into a first prototype.'
+        }
+      }
+    ];
+
+    const RESUME_DATA = {
+      availability: [
+        {
+          id: 'format',
+          ru: {
+            label: 'Формат работы',
+            value: 'Удалённо / Фриланс / Junior',
+            sub: 'Проектные задачи, стажировки и командная практика'
+          },
+          en: {
+            label: 'Work format',
+            value: 'Remote / Freelance / Junior',
+            sub: 'Project tasks, internships, and team collaboration'
+          }
+        },
+        {
+          id: 'schedule',
+          ru: {
+            label: 'Доступность и темп',
+            value: 'Гибкий график',
+            sub: 'Ответ в течение 24 часов, поэтапная сдача задач'
+          },
+          en: {
+            label: 'Availability & pace',
+            value: 'Flexible schedule',
+            sub: 'Replies within 24 hours with milestone check-ins'
+          }
+        },
+        {
+          id: 'focus',
+          ru: {
+            label: 'Основной фокус',
+            value: 'UI-вёрстка и JS-логика',
+            sub: 'Адаптивность, фильтры, формы и работа с API'
+          },
+          en: {
+            label: 'Core focus',
+            value: 'UI layout & JS logic',
+            sub: 'Responsiveness, filters, forms, and API workflows'
+          }
+        }
+      ],
+      experience: [
+        {
+          id: 'side-projects',
+          ru: {
+            role: 'Разработка собственных проектов и UI-компонентов',
+            period: '2025 — 2026',
+            description: 'Проектирую и собираю адаптивные страницы, фильтры, модальные окна, тёмные/светлые темы и работу с публичными API.'
+          },
+          en: {
+            role: 'Personal Projects & UI Components',
+            period: '2025 — 2026',
+            description: 'Design and build responsive pages, filters, modals, dark/light themes, and public API integrations.'
+          }
+        },
+        {
+          id: 'mobile-ux',
+          ru: {
+            role: 'Адаптивная вёрстка и кросс-экранный UX',
+            period: 'Постоянная практика',
+            description: 'Проверяю отображение и удобство управления на компьютерах и смартфонах, настраиваю сетки на CSS Grid/Flexbox и плавные анимации.'
+          },
+          en: {
+            role: 'Responsive Layout & Cross-Screen UX',
+            period: 'Ongoing practice',
+            description: 'Verify layout and usability across desktops and smartphones, tune CSS Grid/Flexbox grids, and craft smooth transitions.'
+          }
+        }
+      ],
+      cases: [
+        {
+          id: 'case-catalog',
+          projectId: 'notes-api',
+          ru: { action: 'Открыть проект' },
+          en: { action: 'Open project' }
+        },
+        {
+          id: 'case-tracker',
+          projectId: 'task-tracker',
+          ru: { action: 'Открыть проект' },
+          en: { action: 'Open project' }
+        },
+        {
+          id: 'case-uikit',
+          projectId: 'ui-kit',
+          ru: { action: 'Открыть проект' },
+          en: { action: 'Open project' }
+        }
+      ],
+      stack: [
+        { id: 'html5', ru: 'HTML5 (Семантика)', en: 'HTML5 (Semantics)' },
+        { id: 'css3', ru: 'CSS3 (Grid / Flex / Переменные)', en: 'CSS3 (Grid / Flex / Variables)' },
+        { id: 'js', ru: 'JavaScript (ES6+, DOM, Fetch)', en: 'JavaScript (ES6+, DOM, Fetch)' },
+        { id: 'localstorage', ru: 'LocalStorage', en: 'LocalStorage' },
+        { id: 'git', ru: 'Git / GitHub', en: 'Git / GitHub' },
+        { id: 'mobile-adapt', ru: 'Десктоп и мобильный адаптив', en: 'Desktop & mobile responsive' }
+      ],
+      goals: [
+        {
+          id: 'goal-ts-react',
+          ru: 'Углубляю практику в TypeScript и компонентном подходе (React) поверх базы на чистом JS.',
+          en: 'Deepening TypeScript and component architecture (React) on top of vanilla JS fundamentals.'
+        },
+        {
+          id: 'goal-a11y',
+          ru: 'Улучшаю доступность интерфейсов (клавиатурная навигация, контраст, ARIA-атрибуты) и скорость загрузки.',
+          en: 'Improving interface accessibility (keyboard navigation, contrast, ARIA attributes) and load speed.'
+        },
+        {
+          id: 'goal-team',
+          ru: 'Развиваюсь в командной разработке, код-ревью и выпуске продуктовых фич.',
+          en: 'Growing in team workflows, code reviews, and shipping user-facing features.'
+        }
+      ]
+    };
+
+    const TASK_TEMPLATES = [
+      {
+        id: 'landing',
+        ru: {
+          label: 'Лендинг',
+          text: 'Нужна адаптивная посадочная страница: структура блоков, форма заявки и корректный вид на компьютере и смартфонах.'
+        },
+        en: {
+          label: 'Landing page',
+          text: 'Looking for a responsive landing page with clear sections, an inquiry form, and solid desktop & mobile layout.'
+        }
+      },
+      {
+        id: 'js-widget',
+        ru: {
+          label: 'Виджет / JS',
+          text: 'Нужен интерактивный компонент или виджет на JavaScript (фильтры, поиск, модальные окна или работа с API).'
+        },
+        en: {
+          label: 'JS widget',
+          text: 'Need an interactive JavaScript component or widget (filters, search, modals, or API integration).'
+        }
+      },
+      {
+        id: 'ui-fix',
+        ru: {
+          label: 'Правки UI и адаптива',
+          text: 'Нужно поправить вёрстку, адаптив на разных экранах и мелкие детали интерфейса на готовой странице.'
+        },
+        en: {
+          label: 'UI & responsive polish',
+          text: 'Need layout fixes, cross-screen responsiveness improvements, and UI polish on an existing page.'
+        }
+      }
+    ];
+
+    let currentLang = 'ru';
+    let activeProjectId = null;
+    const openFaqIds = new Set();
+    const PROJECT_STATE_KEY = 'portfolio-projects-state';
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectsGrid = document.getElementById('projectsGrid');
+    const searchInput = document.getElementById('projectSearch');
+    const sortSelect = document.getElementById('projectSort');
+    const emptyProjects = document.getElementById('emptyProjects');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    let activeFilter = 'all';
+
+    function saveProjectState() {
+      try {
+        localStorage.setItem(PROJECT_STATE_KEY, JSON.stringify({
+          filter: activeFilter,
+          sort: sortSelect ? sortSelect.value : 'default',
+          search: searchInput ? searchInput.value : ''
+        }));
+      } catch {}
+    }
+
+    function restoreProjectState() {
+      try {
+        const raw = localStorage.getItem(PROJECT_STATE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.filter) {
+          activeFilter = parsed.filter;
+          filterBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === activeFilter));
+        }
+        if (parsed.sort && sortSelect) {
+          sortSelect.value = parsed.sort;
+        }
+        if (typeof parsed.search === 'string' && searchInput) {
+          searchInput.value = parsed.search;
+        }
+      } catch {}
+    }
+
+    function getProjectLoc(project, lang = currentLang) {
+      return project[lang] || project.ru;
+    }
+
+    function renderProjectsGrid() {
+      if (!projectsGrid) return;
+      const mode = sortSelect ? sortSelect.value : 'default';
+
+      const sorted = [...PROJECTS_DATA].sort((a, b) => {
+        if (mode === 'newest') {
+          const yearDiff = Number(b.year || 0) - Number(a.year || 0);
+          return yearDiff !== 0 ? yearDiff : Number(a.order || 0) - Number(b.order || 0);
+        }
+        if (mode === 'title') {
+          return getProjectLoc(a).title.localeCompare(getProjectLoc(b).title, currentLang);
+        }
+        return Number(a.order || 0) - Number(b.order || 0);
+      });
+
+      projectsGrid.innerHTML = '';
+
+      sorted.forEach(project => {
+        const loc = getProjectLoc(project);
+        const article = document.createElement('article');
+        article.className = 'card';
+        article.id = `project-${project.id}`;
+        article.dataset.id = project.id;
+        article.dataset.category = project.categories.join(' ');
+
+        const topBlock = document.createElement('div');
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'card-meta-row';
+
+        const typeSpan = document.createElement('span');
+        typeSpan.className = 'card-type';
+        typeSpan.textContent = loc.typeLabel;
+
+        const yearSpan = document.createElement('span');
+        yearSpan.className = 'card-year';
+        yearSpan.textContent = String(project.year);
+
+        metaRow.appendChild(typeSpan);
+        metaRow.appendChild(yearSpan);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = loc.title;
+
+        const descP = document.createElement('p');
+        descP.className = 'card-desc';
+        descP.textContent = loc.cardDesc;
+
+        const tagsDiv = document.createElement('div');
+        tagsDiv.className = 'card-tags';
+        loc.tags.forEach(tag => {
+          const span = document.createElement('span');
+          span.textContent = tag;
+          tagsDiv.appendChild(span);
+        });
+
+        topBlock.appendChild(metaRow);
+        topBlock.appendChild(h3);
+        topBlock.appendChild(descP);
+        topBlock.appendChild(tagsDiv);
+
+        const linksDiv = document.createElement('div');
+        linksDiv.className = 'card-links';
+
+        const linksLeft = document.createElement('div');
+        linksLeft.className = 'card-links-left';
+
+        const demoA = document.createElement('a');
+        demoA.href = project.demo;
+        demoA.textContent = loc.demoLabel;
+        if (/^https?:\/\//i.test(project.demo)) {
+          demoA.target = '_blank';
+          demoA.rel = 'noopener';
+        } else {
+          demoA.addEventListener('click', e => {
+            if (project.demo && project.demo.startsWith('#project-')) {
+              e.preventDefault();
+              openProjectModal(project.id);
+            }
+          });
+        }
+
+        const repoA = document.createElement('a');
+        repoA.href = project.repo;
+        repoA.target = '_blank';
+        repoA.rel = 'noopener';
+        repoA.textContent = loc.repoLabel;
+
+        linksLeft.appendChild(demoA);
+        linksLeft.appendChild(repoA);
+
+        const detailsBtn = document.createElement('button');
+        detailsBtn.type = 'button';
+        detailsBtn.className = 'details-btn';
+        detailsBtn.textContent = loc.detailsLabel;
+        detailsBtn.addEventListener('click', () => openProjectModal(project.id));
+
+        linksDiv.appendChild(linksLeft);
+        linksDiv.appendChild(detailsBtn);
+
+        article.appendChild(topBlock);
+        article.appendChild(linksDiv);
+        projectsGrid.appendChild(article);
+      });
+    }
+
+    function updateProjectCards() {
+      renderProjectsGrid();
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const cards = projectsGrid ? Array.from(projectsGrid.querySelectorAll('.card')) : [];
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const categories = (card.dataset.category || '').split(' ');
+        const matchesFilter = activeFilter === 'all' || categories.includes(activeFilter);
+        const cardText = card.textContent.toLowerCase();
+        const matchesSearch = !query || cardText.includes(query);
+
+        if (matchesFilter && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (emptyProjects) {
+        emptyProjects.classList.toggle('show', visibleCount === 0);
+      }
+      saveProjectState();
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        updateProjectCards();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', updateProjectCards);
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', updateProjectCards);
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener('click', () => {
+        activeFilter = 'all';
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        if (sortSelect) sortSelect.value = 'default';
+        if (searchInput) searchInput.value = '';
+        syncSearchClear();
+        updateProjectCards();
+        showToast(currentLang === 'en' ? 'Filters reset' : 'Фильтры сброшены');
+      });
+    }
+
+    // Модальное окно проекта
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalFeatures = document.getElementById('modalFeatures');
+    const modalDemo = document.getElementById('modalDemo');
+    const modalRepo = document.getElementById('modalRepo');
+    const modalClose = document.getElementById('modalClose');
+
+    function populateModal(projectId) {
+      const project = PROJECTS_DATA.find(item => item.id === projectId);
+      if (!project) return;
+      const loc = getProjectLoc(project);
+
+      modalTitle.textContent = loc.title;
+      modalDesc.textContent = loc.modalDesc;
+      modalDemo.href = project.demo;
+      modalDemo.textContent = loc.modalDemoLabel;
+      if (/^https?:\/\//i.test(project.demo)) {
+        modalDemo.target = '_blank';
+        modalDemo.rel = 'noopener';
+      } else {
+        modalDemo.removeAttribute('target');
+        modalDemo.removeAttribute('rel');
+      }
+      modalRepo.href = project.repo;
+      modalRepo.textContent = loc.modalRepoLabel;
+
+      modalFeatures.innerHTML = '';
+      const extraRows = currentLang === 'en'
+        ? [
+            `Challenge: ${loc.problem}`,
+            `Approach: ${loc.solution}`,
+            ...loc.highlights
+          ]
+        : [
+            `Задача: ${loc.problem}`,
+            `Решение: ${loc.solution}`,
+            ...loc.highlights
+          ];
+
+      extraRows.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        modalFeatures.appendChild(li);
+      });
+    }
+
+    function openProjectModal(projectId) {
+      activeProjectId = projectId;
+      populateModal(projectId);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      activeProjectId = null;
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    // Копирование Email и заявки
+    const copyBtn = document.getElementById('copyEmailBtn');
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyTextSafe(SITE_CONFIG.email);
+      showToast(
+        ok
+          ? (currentLang === 'en' ? `Copied: ${SITE_CONFIG.email}` : `Почта скопирована: ${SITE_CONFIG.email}`)
+          : SITE_CONFIG.email
+      );
+    });
+
+    function buildBriefText() {
+      const name = (document.getElementById('senderName').value || '').trim();
+      const email = (document.getElementById('senderEmail').value || '').trim();
+      const msg = (document.getElementById('senderMessage').value || '').trim();
+      return currentLang === 'en'
+        ? `Name: ${name || '—'}\nEmail: ${email || '—'}\nEstimate: ${getEstimateText()}\nTask:\n${msg || '—'}`
+        : `Имя: ${name || '—'}\nEmail: ${email || '—'}\nОценка: ${getEstimateText()}\nЗадача:\n${msg || '—'}`;
+    }
+
+    const copyBriefBtn = document.getElementById('copyBriefBtn');
+    if (copyBriefBtn) {
+      copyBriefBtn.addEventListener('click', async () => {
+        const ok = await copyTextSafe(buildBriefText());
+        showToast(
+          ok
+            ? (currentLang === 'en' ? 'Brief copied to clipboard' : 'Текст заявки скопирован')
+            : (currentLang === 'en' ? 'Select text manually to copy' : 'Выделите текст вручную для копирования')
+        );
+      });
+    }
+
+    // Плавное появление секций
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Кнопка наверх
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('show', window.scrollY > 350);
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Переключатель темы
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('portfolio-theme');
+
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-theme');
+      themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isLight = document.body.classList.toggle('light-theme');
+      themeToggle.textContent = isLight ? '🌙' : '☀️';
+      localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark');
+    });
+
+    // Калькулятор оценки, шаблоны и форма обратной связи
+    const estScope = document.getElementById('estScope');
+    const estScopeMode = document.getElementById('estScopeMode');
+    const estSpeed = document.getElementById('estSpeed');
+    const estimatorSummary = document.getElementById('estimatorSummary');
+    const applyEstimateBtn = document.getElementById('applyEstimateBtn');
+    const senderMessage = document.getElementById('senderMessage');
+    const taskTemplatesBar = document.getElementById('taskTemplatesBar');
+
+    function renderTaskTemplates() {
+      if (!taskTemplatesBar) return;
+      const labelEl = taskTemplatesBar.querySelector('.template-label');
+      taskTemplatesBar.innerHTML = '';
+      if (labelEl) {
+        taskTemplatesBar.appendChild(labelEl);
+      }
+
+      TASK_TEMPLATES.forEach(tpl => {
+        const loc = tpl[currentLang] || tpl.ru;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'template-chip';
+        btn.textContent = `+ ${loc.label}`;
+        btn.addEventListener('click', () => {
+          if (!senderMessage) return;
+          const currentVal = senderMessage.value.trim();
+          senderMessage.value = currentVal ? `${currentVal}\n\n${loc.text}` : loc.text;
+          senderMessage.focus();
+          showToast(
+            currentLang === 'en'
+              ? `Inserted template: ${loc.label}`
+              : `Подставлен шаблон: ${loc.label}`
+          );
+        });
+        taskTemplatesBar.appendChild(btn);
+      });
+    }
+
+    const EST_OPTIONS = {
+      ru: {
+        scope: {
+          landing: 'Лендинг / страница',
+          widget: 'Интерактивный виджет / JS',
+          multipage: 'Многостраничный сайт + API'
+        },
+        mode: {
+          base: 'Базовый адаптив + UI',
+          interactive: 'Анимации, фильтры и формы'
+        },
+        speed: {
+          normal: 'Обычный темп',
+          fast: 'Ускоренно (+25%)'
+        }
+      },
+      en: {
+        scope: {
+          landing: 'Landing page',
+          widget: 'Interactive JS widget',
+          multipage: 'Multi-page site + API'
+        },
+        mode: {
+          base: 'Responsive + UI',
+          interactive: 'Animations, filters & forms'
+        },
+        speed: {
+          normal: 'Standard pace',
+          fast: 'Rush (+25%)'
+        }
+      }
+    };
+
+    function populateEstimatorOptions() {
+      const pack = EST_OPTIONS[currentLang] || EST_OPTIONS.ru;
+      if (estScope) {
+        Array.from(estScope.options).forEach(opt => {
+          if (pack.scope[opt.value]) opt.textContent = pack.scope[opt.value];
+        });
+      }
+      if (estScopeMode) {
+        Array.from(estScopeMode.options).forEach(opt => {
+          if (pack.mode[opt.value]) opt.textContent = pack.mode[opt.value];
+        });
+      }
+      if (estSpeed) {
+        Array.from(estSpeed.options).forEach(opt => {
+          if (pack.speed[opt.value]) opt.textContent = pack.speed[opt.value];
+        });
+      }
+    }
+
+    function getEstimateText() {
+      const scopeMap = {
+        landing: { days: [2, 4], base: 8000 },
+        widget: { days: [3, 6], base: 12000 },
+        multipage: { days: [5, 10], base: 20000 }
+      };
+      const modeMult = estScopeMode && estScopeMode.value === 'interactive' ? 1.35 : 1;
+      const speedMult = estSpeed && estSpeed.value === 'fast' ? 1.25 : 1;
+      const item = scopeMap[(estScope && estScope.value) || 'landing'];
+
+      const minDays = Math.max(1, Math.round((item.days[0] / speedMult) * 10) / 10);
+      const maxDays = Math.max(minDays + 1, Math.round((item.days[1] / speedMult) * 10) / 10);
+      const priceFrom = Math.round((item.base * modeMult * speedMult) / 500) * 500;
+      const priceTo = Math.round(priceFrom * 1.4 / 500) * 500;
+
+      if (currentLang === 'en') {
+        return `Est.: ${minDays}–${maxDays} d · ${priceFrom.toLocaleString('en-US')}–${priceTo.toLocaleString('en-US')} RUB`;
+      }
+      return `Ориентир: ${minDays}–${maxDays} дн. · ${priceFrom.toLocaleString('ru-RU')}–${priceTo.toLocaleString('ru-RU')} ₽`;
+    }
+
+    function renderEstimate() {
+      if (estimatorSummary) {
+        estimatorSummary.textContent = getEstimateText();
+      }
+    }
+
+    [estScope, estScopeMode, estSpeed].forEach(sel => {
+      if (sel) sel.addEventListener('change', renderEstimate);
+    });
+
+    if (applyEstimateBtn && senderMessage) {
+      applyEstimateBtn.addEventListener('click', () => {
+        const scopeText = estScope ? estScope.options[estScope.selectedIndex].text : '';
+        const modeText = estScopeMode ? estScopeMode.options[estScopeMode.selectedIndex].text : '';
+        const speedText = estSpeed ? estSpeed.options[estSpeed.selectedIndex].text : '';
+        const summary = getEstimateText();
+        const line = `[${scopeText} / ${modeText} / ${speedText}] — ${summary}`;
+        senderMessage.value = senderMessage.value.trim()
+          ? `${senderMessage.value.trim()}\n\n${line}`
+          : line;
+        senderMessage.focus();
+        showToast(currentLang === 'en' ? 'Estimate added to message' : 'Оценка добавлена в сообщение');
+      });
+    }
+
+    const contactForm = document.getElementById('contactForm');
+    const submitContactBtn = document.getElementById('submitContactBtn');
+    const formStatus = document.getElementById('formStatus');
+    let isSubmittingForm = false;
+
+    function setFormStatus(text, state = '') {
+      if (!formStatus) return;
+      formStatus.textContent = text;
+      formStatus.className = `form-status${state ? ` ${state}` : ''}`;
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function openMailFallback(name) {
+      const subject = encodeURIComponent(
+        currentLang === 'en' ? `Portfolio inquiry from ${name}` : `Заявка с портфолио от ${name}`
+      );
+      const body = encodeURIComponent(buildBriefText());
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+    }
+
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (isSubmittingForm) return;
+
+      const nameInput = document.getElementById('senderName');
+      const emailInput = document.getElementById('senderEmail');
+      const messageInput = document.getElementById('senderMessage');
+
+      const name = (nameInput ? nameInput.value : '').trim();
+      const email = (emailInput ? emailInput.value : '').trim();
+      const message = (messageInput ? messageInput.value : '').trim();
+
+      if (!name || !email || !message) {
+        setFormStatus(
+          currentLang === 'en' ? 'Please fill in all fields.' : 'Заполните имя, email и текст сообщения.',
+          'error'
+        );
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        setFormStatus(
+          currentLang === 'en' ? 'Please enter a valid email address.' : 'Введите корректный email-адрес.',
+          'error'
+        );
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      const endpoint = (SITE_CONFIG.formspreeEndpoint || '').trim();
+      if (!endpoint || endpoint.includes('YOUR_FORM_ID')) {
+        await copyTextSafe(buildBriefText());
+        openMailFallback(name);
+        setFormStatus(
+          currentLang === 'en'
+            ? `Brief copied & mail app triggered for ${SITE_CONFIG.email}. (Add your Formspree ID in SITE_CONFIG for direct web sending.)`
+            : `Заявка скопирована и вызван почтовый клиент на ${SITE_CONFIG.email}. (Для прямой отправки с сайта укажите ID Formspree в SITE_CONFIG.)`,
+          'success'
+        );
+        showToast(currentLang === 'en' ? 'Brief ready to send' : 'Заявка скопирована для отправки');
+        return;
+      }
+
+      isSubmittingForm = true;
+      if (submitContactBtn) submitContactBtn.disabled = true;
+      if (copyBriefBtn) copyBriefBtn.disabled = true;
+      setFormStatus(
+        currentLang === 'en' ? 'Sending message...' : 'Отправка сообщения...',
+        'pending'
+      );
+
+      try {
+        const payload = {
+          name,
+          email,
+          message,
+          estimate: getEstimateText(),
+          language: currentLang
+        };
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          let errText = '';
+          try {
+            const errData = await response.json();
+            if (errData && Array.isArray(errData.errors) && errData.errors.length) {
+              errText = errData.errors.map(item => item.message).join(', ');
+            }
+          } catch {}
+          throw new Error(errText || `HTTP ${response.status}`);
+        }
+
+        contactForm.reset();
+        setFormStatus(
+          currentLang === 'en'
+            ? `Thanks, ${name}! Your message has been sent.`
+            : `Спасибо, ${name}! Сообщение отправлено.`,
+          'success'
+        );
+        showToast(currentLang === 'en' ? 'Message sent' : 'Сообщение отправлено');
+      } catch (err) {
+        const detail = err && err.message ? ` (${err.message})` : '';
+        await copyTextSafe(buildBriefText());
+        setFormStatus(
+          currentLang === 'en'
+            ? `Direct send failed${detail}. Brief copied—send via ${SITE_CONFIG.email} or Telegram.`
+            : `Прямая отправка не прошла${detail}. Заявка скопирована — отправьте на ${SITE_CONFIG.email} или в Telegram.`,
+          'error'
+        );
+        showToast(currentLang === 'en' ? 'Brief copied to clipboard' : 'Заявка скопирована');
+      } finally {
+        isSubmittingForm = false;
+        if (submitContactBtn) submitContactBtn.disabled = false;
+        if (copyBriefBtn) copyBriefBtn.disabled = false;
+      }
+    });
+
+    // Полоса прогресса
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+    });
+
+    // Печатная машинка
+    const typedEl = document.getElementById('typedText');
+    let phrases = [
+      'веб-сервисы и интерфейсы',
+      'адаптивные сайты',
+      'удобные фронтенд-решения'
+    ];
+    let phraseIndex = 0;
+    let charIndex = phrases[0].length;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const currentPhrase = phrases[phraseIndex % phrases.length];
+
+      if (isDeleting) {
+        charIndex = Math.max(0, charIndex - 1);
+        typedEl.textContent = currentPhrase.slice(0, charIndex);
+      } else {
+        charIndex = Math.min(currentPhrase.length, charIndex + 1);
+        typedEl.textContent = currentPhrase.slice(0, charIndex);
+      }
+
+      let delay = isDeleting ? 45 : 85;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        delay = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 350;
+      }
+
+      setTimeout(typeLoop, delay);
+    }
+
+    setTimeout(typeLoop, 1800);
+
+    // Тост-уведомление
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2400);
+    }
+
+    // FAQ
+    const faqListEl = document.getElementById('faqList');
+
+    function renderFaqList() {
+      if (!faqListEl) return;
+      faqListEl.innerHTML = '';
+
+      FAQ_DATA.forEach(entry => {
+        const loc = entry[currentLang] || entry.ru;
+        const isOpen = openFaqIds.has(entry.id);
+
+        const item = document.createElement('div');
+        item.className = `faq-item${isOpen ? ' open' : ''}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'faq-question';
+        btn.setAttribute('aria-expanded', String(isOpen));
+
+        const qSpan = document.createElement('span');
+        qSpan.textContent = loc.question;
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'faq-icon';
+        iconSpan.textContent = '+';
+
+        btn.appendChild(qSpan);
+        btn.appendChild(iconSpan);
+
+        const answerDiv = document.createElement('div');
+        answerDiv.className = 'faq-answer';
+
+        const answerP = document.createElement('p');
+        answerP.textContent = loc.answer;
+        answerDiv.appendChild(answerP);
+
+        btn.addEventListener('click', () => {
+          const nextOpen = !openFaqIds.has(entry.id);
+          if (nextOpen) {
+            openFaqIds.add(entry.id);
+          } else {
+            openFaqIds.delete(entry.id);
+          }
+          item.classList.toggle('open', nextOpen);
+          btn.setAttribute('aria-expanded', String(nextOpen));
+        });
+
+        item.appendChild(btn);
+        item.appendChild(answerDiv);
+        faqListEl.appendChild(item);
+      });
+    }
+
+    // Резюме и кейсы (привязаны к соответствующим проектам из PROJECTS_DATA)
+    const resumeAvailabilityListEl = document.getElementById('resumeAvailabilityList');
+    const resumeExperienceListEl = document.getElementById('resumeExperienceList');
+    const resumeCasesListEl = document.getElementById('resumeCasesList');
+    const resumeStackListEl = document.getElementById('resumeStackList');
+    const resumeGoalsListEl = document.getElementById('resumeGoalsList');
+    const resumeJumpFormBtn = document.getElementById('resumeJumpFormBtn');
+
+    function renderResumeData() {
+      if (resumeAvailabilityListEl) {
+        resumeAvailabilityListEl.innerHTML = '';
+        RESUME_DATA.availability.forEach(entry => {
+          const loc = entry[currentLang] || entry.ru;
+
+          const card = document.createElement('div');
+          card.className = 'resume-meta-card';
+
+          const labelEl = document.createElement('div');
+          labelEl.className = 'resume-meta-label';
+          labelEl.textContent = loc.label;
+
+          const valEl = document.createElement('div');
+          valEl.className = 'resume-meta-value';
+          valEl.textContent = loc.value;
+
+          const subEl = document.createElement('p');
+          subEl.className = 'resume-meta-sub';
+          subEl.textContent = loc.sub;
+
+          card.appendChild(labelEl);
+          card.appendChild(valEl);
+          card.appendChild(subEl);
+          resumeAvailabilityListEl.appendChild(card);
+        });
+      }
+
+      if (resumeExperienceListEl) {
+        resumeExperienceListEl.innerHTML = '';
+        RESUME_DATA.experience.forEach(entry => {
+          const loc = entry[currentLang] || entry.ru;
+
+          const item = document.createElement('div');
+          item.className = 'timeline-item';
+
+          const top = document.createElement('div');
+          top.className = 'timeline-top';
+
+          const roleSpan = document.createElement('span');
+          roleSpan.className = 'timeline-role';
+          roleSpan.textContent = loc.role;
+
+          const periodSpan = document.createElement('span');
+          periodSpan.className = 'timeline-period';
+          periodSpan.textContent = loc.period;
+
+          top.appendChild(roleSpan);
+          top.appendChild(periodSpan);
+
+          const descP = document.createElement('p');
+          descP.textContent = loc.description;
+
+          item.appendChild(top);
+          item.appendChild(descP);
+          resumeExperienceListEl.appendChild(item);
+        });
+      }
+
+      if (resumeCasesListEl) {
+        resumeCasesListEl.innerHTML = '';
+        RESUME_DATA.cases.forEach(caseEntry => {
+          const linkedProject = PROJECTS_DATA.find(p => p.id === caseEntry.projectId);
+          if (!linkedProject) return;
+          const projLoc = getProjectLoc(linkedProject);
+          const caseLoc = caseEntry[currentLang] || caseEntry.ru;
+
+          const card = document.createElement('div');
+          card.className = 'resume-case-card';
+          card.dataset.projectId = linkedProject.id;
+
+          const topWrap = document.createElement('div');
+
+          const head = document.createElement('div');
+          head.className = 'resume-case-head';
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'resume-case-title';
+          titleEl.textContent = projLoc.title;
+
+          const metricEl = document.createElement('span');
+          metricEl.className = 'resume-case-metric';
+          metricEl.textContent = projLoc.caseMetric;
+
+          head.appendChild(titleEl);
+          head.appendChild(metricEl);
+
+          const descEl = document.createElement('p');
+          descEl.className = 'resume-case-desc';
+          descEl.textContent = projLoc.caseDesc;
+
+          topWrap.appendChild(head);
+          topWrap.appendChild(descEl);
+
+          const footer = document.createElement('div');
+          footer.className = 'resume-case-footer';
+
+          const projMeta = document.createElement('span');
+          projMeta.className = 'resume-case-project';
+          projMeta.textContent = `${projLoc.typeLabel} · ${linkedProject.year}`;
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'details-btn';
+          openBtn.textContent = caseLoc.action;
+          openBtn.addEventListener('click', () => openProjectModal(linkedProject.id));
+
+          footer.appendChild(projMeta);
+          footer.appendChild(openBtn);
+
+          card.appendChild(topWrap);
+          card.appendChild(footer);
+          resumeCasesListEl.appendChild(card);
+        });
+      }
+
+      if (resumeStackListEl) {
+        resumeStackListEl.innerHTML = '';
+        RESUME_DATA.stack.forEach(skill => {
+          const label = skill[currentLang] || skill.ru;
+          const tag = document.createElement('span');
+          tag.className = 'skill-tag';
+          tag.textContent = label;
+          resumeStackListEl.appendChild(tag);
+        });
+      }
+
+      if (resumeGoalsListEl) {
+        resumeGoalsListEl.innerHTML = '';
+        RESUME_DATA.goals.forEach(entry => {
+          const text = entry[currentLang] || entry.ru;
+          const li = document.createElement('li');
+          li.className = 'resume-goal-item';
+          li.textContent = text;
+          resumeGoalsListEl.appendChild(li);
+        });
+      }
+    }
+
+    if (resumeJumpFormBtn) {
+      resumeJumpFormBtn.addEventListener('click', () => {
+        switchPage('home', '#contact');
+        if (senderMessage) {
+          setTimeout(() => senderMessage.focus(), 250);
+        }
+      });
+    }
+
+    // Счётчики статистики
+    const statEls = document.querySelectorAll('.stat-value');
+    let statsAnimated = false;
+
+    function animateStats() {
+      if (statsAnimated) return;
+      statsAnimated = true;
+
+      statEls.forEach(el => {
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || '';
+        const duration = 900;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(eased * target);
+          el.textContent = `${current}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+
+        requestAnimationFrame(step);
+      });
+    }
+
+    const statsSection = document.querySelector('.stats-grid');
+    if (statsSection) {
+      const statsObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateStats();
+            statsObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      statsObserver.observe(statsSection);
+    }
+
+    // Очистка поиска и подсветка навигации
+    const searchClearBtn = document.getElementById('searchClear');
+
+    function syncSearchClear() {
+      if (!searchClearBtn || !searchInput) return;
+      searchClearBtn.classList.toggle('visible', searchInput.value.trim().length > 0);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', syncSearchClear);
+    }
+
+    if (searchClearBtn && searchInput) {
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        syncSearchClear();
+        updateProjectCards();
+        searchInput.focus();
+      });
+    }
+
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const trackedSections = Array.from(navLinks)
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function highlightNavOnScroll() {
+      const scrollPos = window.scrollY + 120;
+      let currentId = '';
+
+      trackedSections.forEach(sec => {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      });
+
+      navLinks.forEach(link => {
+        const targetId = link.getAttribute('href').slice(1);
+        link.classList.toggle('active', targetId === currentId);
+      });
+    }
+
+    window.addEventListener('scroll', highlightNavOnScroll);
+    highlightNavOnScroll();
+
+    // Поделиться
+    const shareSiteBtn = document.getElementById('shareSiteBtn');
+
+    if (shareSiteBtn) {
+      shareSiteBtn.addEventListener('click', async () => {
+        const isHttp = /^https?:$/i.test(window.location.protocol);
+        const shareUrl = isHttp ? window.location.href : SITE_CONFIG.telegramUrl;
+        const shareData = {
+          title: document.title,
+          text: currentLang === 'en'
+            ? "Stanislav's portfolio — web apps and interfaces"
+            : 'Портфолио Станислава — веб-сервисы и интерфейсы',
+          url: shareUrl
+        };
+
+        try {
+          if (navigator.share && isHttp) {
+            await navigator.share(shareData);
+          } else {
+            const ok = await copyTextSafe(shareUrl);
+            showToast(
+              ok
+                ? (currentLang === 'en' ? 'Link copied to clipboard' : 'Ссылка скопирована в буфер обмена')
+                : shareUrl
+            );
+          }
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            showToast(currentLang === 'en' ? 'Could not share link' : 'Не удалось поделиться ссылкой');
+          }
+        }
+      });
+    }
+
+    // Навигация и горячие клавиши
+    const pageBtns = document.querySelectorAll('.page-btn');
+    const pageViews = {
+      home: document.getElementById('page-home'),
+      resume: document.getElementById('page-resume')
+    };
+
+    function switchPage(pageName, anchorHash = '') {
+      if (!pageViews[pageName]) return;
+
+      Object.keys(pageViews).forEach(key => {
+        if (pageViews[key]) {
+          pageViews[key].classList.toggle('active', key === pageName);
+        }
+      });
+
+      pageBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageName);
+      });
+
+      if (anchorHash && pageName === 'home') {
+        const target = document.querySelector(anchorHash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    pageBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchPage(btn.dataset.page);
+      });
+    });
+
+    document.querySelectorAll('[data-page-jump]').forEach(el => {
+      el.addEventListener('click', () => {
+        switchPage(el.dataset.pageJump);
+      });
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        const hash = link.getAttribute('href');
+        if (hash && hash.startsWith('#')) {
+          e.preventDefault();
+          switchPage('home', hash);
+        }
+      });
+    });
+
+    const shortcutMap = {
+      '1': '#about',
+      '2': '#projects',
+      '3': '#faq',
+      '4': '#contact'
+    };
+
+    document.addEventListener('keydown', e => {
+      if (!e.altKey || e.ctrlKey || e.metaKey) return;
+      const key = e.key.toLowerCase();
+      if (shortcutMap[key]) {
+        e.preventDefault();
+        switchPage('home', shortcutMap[key]);
+      } else if (key === 'r') {
+        e.preventDefault();
+        switchPage('resume');
+      }
+    });
+
+    const printResumeBtn = document.getElementById('printResumeBtn');
+    if (printResumeBtn) {
+      printResumeBtn.addEventListener('click', () => window.print());
+    }
+
+    // Спойлер и потайная панель
+    const spoilerBox = document.getElementById('devSpoiler');
+    const spoilerToggle = document.getElementById('spoilerToggle');
+
+    if (spoilerBox && spoilerToggle) {
+      spoilerToggle.addEventListener('click', () => {
+        const isOpen = spoilerBox.classList.toggle('open');
+        spoilerToggle.setAttribute('aria-expanded', isOpen);
+      });
+    }
+
+    const logoBtn = document.getElementById('logoBtn');
+    const secretPanel = document.getElementById('secretPanel');
+    const closeSecretBtn = document.getElementById('closeSecretBtn');
+    const secretNoteForm = document.getElementById('secretNoteForm');
+    const secretNoteInput = document.getElementById('secretNoteInput');
+    const secretNotesList = document.getElementById('secretNotesList');
+    const NOTES_KEY = 'portfolio-secret-notes';
+    let logoTaps = 0;
+    let logoTapTimer;
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(NOTES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) && parsed.length
+          ? parsed
+          : ['Добавить ссылки на живые демо-страницы проектов', 'Указать реальный Formspree endpoint в SITE_CONFIG'];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveNotes(notes) {
+      try {
+        localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      } catch {}
+    }
+
+    function renderNotes() {
+      if (!secretNotesList) return;
+      const notes = loadNotes();
+      secretNotesList.innerHTML = '';
+      notes.forEach((text, idx) => {
+        const li = document.createElement('li');
+        li.className = 'secret-note-item';
+
+        const span = document.createElement('span');
+        span.textContent = text;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'secret-note-del';
+        delBtn.setAttribute('aria-label', 'Удалить заметку');
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => {
+          const next = loadNotes().filter((_, i) => i !== idx);
+          saveNotes(next);
+          renderNotes();
+        });
+
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        secretNotesList.appendChild(li);
+      });
+    }
+
+    renderNotes();
+
+    if (secretNoteForm && secretNoteInput) {
+      secretNoteForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const val = secretNoteInput.value.trim();
+        if (!val) return;
+        const next = [val, ...loadNotes()];
+        saveNotes(next);
+        secretNoteInput.value = '';
+        renderNotes();
+        showToast('Заметка сохранена');
+      });
+    }
+
+    if (closeSecretBtn && secretPanel) {
+      closeSecretBtn.addEventListener('click', () => {
+        secretPanel.classList.remove('open');
+      });
+    }
+
+    if (logoBtn && secretPanel) {
+      logoBtn.addEventListener('click', e => {
+        if (window.scrollY > 40) return;
+        e.preventDefault();
+        logoTaps++;
+        clearTimeout(logoTapTimer);
+
+        if (logoTaps >= 3) {
+          logoTaps = 0;
+          const opened = secretPanel.classList.toggle('open');
+          showToast(opened ? 'Панель заметок открыта' : 'Панель заметок скрыта');
+        } else {
+          logoTapTimer = setTimeout(() => {
+            logoTaps = 0;
+          }, 900);
+        }
+      });
+    }
+
+    // Локализация RU / EN
+    const i18n = {
+      ru: {
+        title: 'Станислав — Портфолио',
+        navAbout: 'Обо мне',
+        navProjects: 'Проекты',
+        navContact: 'Контакты',
+        pageHome: 'Главная',
+        pageResume: 'Резюме',
+        badgeOpen: 'Открыт к проектам',
+        heroGreeting: 'Привет, я Станислав.',
+        heroLead: 'Я создаю',
+        heroSub: 'Собираю быстрые, понятные и адаптивные сайты и веб-приложения. Держу фокус на чистом коде, удобстве на телефоне и компьютере и практической пользе.',
+        ctaProjects: 'Смотреть проекты',
+        ctaContact: 'Связаться со мной',
+        aboutTitle: 'Обо мне',
+        aboutP1: 'Я разрабатываю интерфейсы и собственные проекты. Мне нравится доводить идеи до рабочего результата без лишней сложности.',
+        aboutP2: 'Прокачиваю фронтенд, разбираюсь с современными инструментами и собираю своё портфолио из живых задач.',
+        statProjects: 'Реализованных проектов',
+        statAdaptive: 'Адаптив под все экраны',
+        statReply: 'Средний ответ',
+        spoilerTitle: 'Как устроено моё портфолио',
+        spoilerBody: 'Я собрал портфолио в одном HTML-файле без лишних зависимостей: оно запускается прямо с компьютера, CSS-переменные переключают темы, IntersectionObserver проявляет блоки, а LocalStorage сохраняет мои настройки и заметки.',
+        projectsTitle: 'Мои проекты',
+        filterAll: 'Все',
+        filterLayout: 'Вёрстка',
+        sortDefault: 'Порядок по умолчанию',
+        sortNewest: 'Сначала новые',
+        sortTitle: 'По названию (А–Я)',
+        searchPlaceholder: 'Поиск по проектам...',
+        emptyProjects: 'По этому запросу проектов пока не найдено.',
+        resetFilters: 'Сбросить фильтры',
+        processTitle: 'Как я работаю',
+        step1Title: 'Задача и структура',
+        step1Desc: 'Разбираю цель страницы или сервиса, продумываю логику блоков и сценарии пользователя.',
+        step2Title: 'Вёрстка и логика',
+        step2Desc: 'Собираю адаптивный интерфейс на HTML/CSS и добавляю живое поведение на JavaScript.',
+        step3Title: 'Проверка и доводка',
+        step3Desc: 'Проверяю отображение на десктопе и мобильных экранах, полирую детали и передаю чистый код.',
+        faqTitle: 'Частые вопросы',
+        contactTitle: 'Контакты',
+        contactLead: 'Хотите обсудить проект, сотрудничество или просто пообщаться? Напишите мне удобным способом:',
+        copyEmail: 'Скопировать почту',
+        shareBtn: 'Поделиться',
+        estTitle: 'Прикинуть сроки и бюджет',
+        estApply: 'Подставить в форму',
+        templatesLabel: 'Шаблоны:',
+        sendBtn: 'Отправить сообщение',
+        copyBrief: 'Скопировать заявку',
+        namePlaceholder: 'Ваше имя',
+        emailPlaceholder: 'Ваш Email',
+        msgPlaceholder: 'Коротко опишите задачу или вопрос...',
+        resumeBadge: 'Резюме / Опыт',
+        resumeTitle: 'Станислав — Frontend и UI',
+        resumeSub: 'Мой практический опыт сборки адаптивных интерфейсов, интерактивных компонентов и проектов на чистом HTML, CSS и JavaScript.',
+        printResume: 'Печать / PDF',
+        backHome: '← На главную',
+        availabilityTitle: 'Формат работы и доступность',
+        expTitle: 'Опыт и практика',
+        highlightsTitle: 'Ключевые кейсы',
+        stackTitle: 'Инструменты и стек',
+        goalsTitle: 'Над чем работаю дальше',
+        resumeContactTitle: 'Быстрый контакт',
+        resumeContactDesc: 'Открыт к проектам, стажировке и junior-задачам. Быстрее всего отвечаю в Telegram и по почте.',
+        resumeWriteBtn: 'Написать заявку',
+        phrases: ['веб-сервисы и интерфейсы', 'адаптивные сайты', 'удобные фронтенд-решения']
+      },
+      en: {
+        title: 'Stanislav — Portfolio',
+        navAbout: 'About',
+        navProjects: 'Projects',
+        navContact: 'Contact',
+        pageHome: 'Home',
+        pageResume: 'Resume',
+        badgeOpen: 'Open for projects',
+        heroGreeting: "Hi, I'm Stanislav.",
+        heroLead: 'I build',
+        heroSub: 'Fast, clear, and responsive websites and web apps. Focused on clean code, desktop and mobile ergonomics, and practical value.',
+        ctaProjects: 'View projects',
+        ctaContact: 'Get in touch',
+        aboutTitle: 'About me',
+        aboutP1: 'I build UI components and my own projects, turning ideas into working products without unnecessary complexity.',
+        aboutP2: 'Growing in frontend development, learning modern tools, and building my portfolio around real tasks.',
+        statProjects: 'Built projects',
+        statAdaptive: 'Responsive across screens',
+        statReply: 'Avg. reply time',
+        spoilerTitle: 'How this single-file portfolio works',
+        spoilerBody: 'I built this portfolio in a single HTML file with zero external libraries: it runs directly on a computer, CSS variables switch themes, IntersectionObserver reveals sections, and LocalStorage saves my settings and notes.',
+        projectsTitle: 'My projects',
+        filterAll: 'All',
+        filterLayout: 'Layout',
+        sortDefault: 'Default order',
+        sortNewest: 'Newest first',
+        sortTitle: 'Title (A–Z)',
+        searchPlaceholder: 'Search projects...',
+        emptyProjects: 'No projects match your query yet.',
+        resetFilters: 'Reset filters',
+        processTitle: 'How I work',
+        step1Title: 'Goal & structure',
+        step1Desc: 'Clarify the page or product goal, map out block hierarchy, and define user flows.',
+        step2Title: 'Layout & logic',
+        step2Desc: 'Build responsive markup and styles in HTML/CSS and wire up interactive behavior in JavaScript.',
+        step3Title: 'QA & polish',
+        step3Desc: 'Test across desktop and mobile screens, refine micro-details, and deliver clean code.',
+        faqTitle: 'FAQ',
+        contactTitle: 'Contact',
+        contactLead: 'Want to discuss a project, collaborate, or say hello? Reach out to me anytime:',
+        copyEmail: 'Copy email',
+        shareBtn: 'Share',
+        estTitle: 'Quick timeline & budget estimate',
+        estApply: 'Insert into form',
+        templatesLabel: 'Templates:',
+        sendBtn: 'Send message',
+        copyBrief: 'Copy brief',
+        namePlaceholder: 'Your name',
+        emailPlaceholder: 'Your email',
+        msgPlaceholder: 'Briefly describe your task or question...',
+        resumeBadge: 'Resume / Experience',
+        resumeTitle: 'Stanislav — Frontend & UI',
+        resumeSub: 'My hands-on experience building responsive interfaces, interactive components, and projects with vanilla HTML, CSS, and JavaScript.',
+        printResume: 'Print / PDF',
+        backHome: '← Back to home',
+        availabilityTitle: 'Work format & availability',
+        expTitle: 'Experience & practice',
+        highlightsTitle: 'Key highlights',
+        stackTitle: 'Tools & stack',
+        goalsTitle: 'What I am learning next',
+        resumeContactTitle: 'Quick contact',
+        resumeContactDesc: 'Open to projects, internships, and junior roles. Fastest reply via Telegram and email.',
+        resumeWriteBtn: 'Write an inquiry',
+        phrases: ['web apps and interfaces', 'responsive websites', 'clean frontend solutions']
+      }
+    };
+
+    const langBtns = document.querySelectorAll('.lang-btn');
+    const senderNameInput = document.getElementById('senderName');
+    const senderEmailInput = document.getElementById('senderEmail');
+
+    function applyLanguage(lang) {
+      currentLang = i18n[lang] ? lang : 'ru';
+      const dict = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.title;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
+      if (senderNameInput) senderNameInput.placeholder = dict.namePlaceholder;
+      if (senderEmailInput) senderEmailInput.placeholder = dict.emailPlaceholder;
+      if (senderMessage) senderMessage.placeholder = dict.msgPlaceholder;
+
+      populateEstimatorOptions();
+      renderEstimate();
+      renderTaskTemplates();
+
+      langBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === currentLang));
+      phrases = dict.phrases;
+      phraseIndex = 0;
+      charIndex = phrases[0].length;
+      isDeleting = false;
+      typedEl.textContent = phrases[0];
+
+      updateProjectCards();
+      renderFaqList();
+      renderResumeData();
+      if (activeProjectId && modal.classList.contains('open')) {
+        populateModal(activeProjectId);
+      }
+
+      try {
+        localStorage.setItem('portfolio-lang', currentLang);
+      } catch {}
+    }
+
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang);
+        showToast(btn.dataset.lang === 'en' ? 'Language: English' : 'Язык: Русский');
+      });
+    });
+
+    restoreProjectState();
+    syncSearchClear();
+
+    try {
+      const savedLang = localStorage.getItem('portfolio-lang');
+      if (savedLang && i18n[savedLang]) {
+        applyLanguage(savedLang);
+      } else {
+        populateEstimatorOptions();
+        renderEstimate();
+        renderTaskTemplates();
+        updateProjectCards();
+        renderFaqList();
+        renderResumeData();
+      }
+    } catch {
+      populateEstimatorOptions();
+      renderEstimate();
+      renderTaskTemplates();
+      updateProjectCards();
+      renderFaqList();
+      renderResumeData();
+    }
+  </script>
+</body>
+</html>
